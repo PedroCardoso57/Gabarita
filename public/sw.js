@@ -1,12 +1,12 @@
 // Service worker do Gabarita: guarda os arquivos do site para que ele abra sem internet.
 // Estratégia "rede primeiro": com internet, sempre busca a versão mais nova e atualiza a cópia;
 // sem internet, usa a última cópia salva. Requisições a outros domínios (Supabase) não passam por aqui.
-const CACHE = 'gabarita-v2';
+const CACHE = 'gabarita-v3';
 const SHELL = [
   '/', '/style.css', '/dark.css', '/manifest.webmanifest',
   '/content.js', '/art.js', '/exercises.js', '/fisica.js', '/escrita.js', '/quimica-escrita.js',
   '/casos.js', '/plano.js', '/videos.js', '/simulados.js', '/caminho.js', '/flashcards.js',
-  '/app.js', '/supabase-sdk.js', '/auth.js', '/sync.js', '/pwa.js',
+  '/app.js', '/lembrete.js', '/supabase-sdk.js', '/auth.js', '/sync.js', '/pwa.js',
   '/boas-vindas.webp', '/icons/logo-128.webp', '/icons/favicon-48.png', '/icons/icon-192.png'
 ];
 
@@ -41,5 +41,27 @@ self.addEventListener('fetch', event => {
         const cached = await caches.match(req.mode === 'navigate' ? '/' : req);
         return cached || Response.error();
       })
+  );
+});
+
+// Lembrete diário: a função do Supabase envia { title, body, url }.
+self.addEventListener('push', event => {
+  let dados = {};
+  try { dados = event.data ? event.data.json() : {}; } catch {}
+  event.waitUntil(self.registration.showNotification(dados.title || 'Gabarita', {
+    body: dados.body || 'Sua missão de hoje está esperando.',
+    icon: '/icons/icon-192.png',
+    tag: 'lembrete-diario',
+    data: { url: dados.url || '/' }
+  }));
+});
+
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(janelas => {
+      const aberta = janelas.find(j => new URL(j.url).origin === self.location.origin);
+      return aberta ? aberta.focus() : self.clients.openWindow(event.notification.data?.url || '/');
+    })
   );
 });

@@ -103,6 +103,8 @@ header{border-bottom:1px solid #363641;background:#1d1b22}
 .signin-card .confirmation-icon{background:#2b213f;color:#b09edd}
 .video-play{color:#bca8e5}
 .video-player p{color:#c5c0cc}
+.lembrete-linha label{color:#c3c3cc}
+.lembrete-linha select{border:1px solid #443f4c;background:#1d1b22}
 :root{color-scheme:dark}
 body{background:#13111c}
 img.confirmation-planet{opacity:.95}
