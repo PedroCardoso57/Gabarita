@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // Gera public/dark.css a partir de public/style.css.
-// Cada declaração com cor é copiada para dentro de @media (prefers-color-scheme: dark),
-// com a cor trocada conforme o papel: superfícies claras ficam escuras, textos escuros ficam claros,
+// Cada declaração com cor é copiada duas vezes: dentro de @media (prefers-color-scheme: dark), valendo
+// quando o tema é "automático" (sem data-tema="claro" no <html>), e fora dela, valendo quando o botão
+// de tema força o escuro (data-tema="escuro"). Os prefixos usam :where(), que não muda a especificidade.
+// A cor é trocada conforme o papel: superfícies claras ficam escuras, textos escuros ficam claros,
 // cores de destaque (tons médios) continuam iguais. Áreas que já são escuras ficam de fora.
 //
 // Uso:  node tools/modo-escuro.cjs          → reescreve public/dark.css
@@ -78,34 +80,56 @@ function analisar(css) {
   return bloco();
 }
 
-function gerarNos(nos) {
+// Divide uma lista de seletores pelas vírgulas de fora dos parênteses.
+function separar(lista) {
+  const partes = []; let nivel = 0, atual = '';
+  for (const ch of lista) {
+    if (ch === '(') nivel++;
+    if (ch === ')') nivel--;
+    if (ch === ',' && nivel === 0) { partes.push(atual.trim()); atual = ''; } else atual += ch;
+  }
+  return [...partes, atual.trim()];
+}
+function prefixar(lista, attr) {
+  return separar(lista).map(sel => /^(:root|html)\b/.test(sel)
+    ? ':root:where(' + attr + ')' + sel.replace(/^(:root|html)/, '')
+    : ':where(:root' + attr + ') ' + sel).join(',');
+}
+
+function gerarNos(nos, attr, converterCores = true) {
   let out = '';
   for (const no of nos) {
     if (no.at) {
       if (!/^@media/.test(no.at)) continue;
-      const dentro = gerarNos(no.filhos);
+      const dentro = gerarNos(no.filhos, attr, converterCores);
       if (dentro) out += no.at + '{' + dentro + '}\n';
       continue;
     }
-    if (JA_ESCUROS.test(no.sel)) continue;
+    if (converterCores && JA_ESCUROS.test(no.sel)) continue;
     const decls = [];
     for (const d of no.corpo.split(';')) {
       const p = d.indexOf(':');
       if (p < 0) continue;
       const prop = d.slice(0, p).trim(), valor = d.slice(p + 1).trim();
+      if (!converterCores) { decls.push(prop + ':' + valor); continue; }
       if (!PROPS.test(prop) || !COR.test(valor)) continue;
       COR.lastIndex = 0;
       const papel = COR_TEXTO.has(prop) ? 'texto' : 'superficie';
       const novo = valor.replace(COR, c => converter(c, papel));
       if (novo !== valor) decls.push(prop + ':' + novo);
     }
-    if (decls.length) out += no.sel + '{' + decls.join(';') + '}\n';
+    if (decls.length) out += prefixar(no.sel, attr) + '{' + decls.join(';') + '}\n';
   }
   return out;
 }
 
+function bloco(attr) {
+  return gerarNos(analisar(fs.readFileSync(SRC, 'utf8')), attr) + gerarNos(analisar(MANUAL), attr, false);
+}
 const gerado = '/* Arquivo gerado por tools/modo-escuro.cjs a partir de style.css. Não edite à mão: rode o script. */\n' +
-  '@media (prefers-color-scheme: dark){\n' + gerarNos(analisar(fs.readFileSync(SRC, 'utf8'))) + MANUAL.trim() + '\n}\n';
+  '/* Tema automático: segue o aparelho, a menos que o botão tenha escolhido "claro". */\n' +
+  '@media (prefers-color-scheme: dark){\n' + bloco(':not([data-tema=claro])') + '}\n' +
+  '/* Tema escuro escolhido no botão. */\n' + bloco('[data-tema=escuro]');
 
 if (process.argv.includes('--check')) {
   const atual = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';

@@ -77,3 +77,6 @@ header{position:static;height:72px}
 .semana-comparacao{margin-top:12px;color:#318769;font-weight:600}
 .semana-vazia{color:#706e80}
 @media(max-width:650px){.semana-numeros{grid-template-columns:repeat(2,1fr)}}
+.tema-btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:20px;background:#f2edfa;color:#503977;font-size:13px;font-weight:650}
+.tema-btn:hover{background:#e9e0f7}
+@media(max-width:650px){.tema-btn{width:36px;padding:0;justify-content:center}.tema-btn span{display:none}}
