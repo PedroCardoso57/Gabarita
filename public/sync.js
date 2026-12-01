@@ -1,7 +1,9 @@
 /* Account synchronization uses version checks to prevent concurrent overwrites. */
 (() => {
  let snapshotKey = 'orbita.sync.base.v1';
- let base = null, version = 0, timer, sending = false, ready = false, stopped = false, connecting = false;
+ let base = null, version = 0, timer, sending = false, ready = false, stopped = false, connecting = false, offline = false;
+ // Última conta que entrou neste aparelho; permite estudar sem internet com o progresso salvo localmente.
+ const lastUserKey = 'orbita.sync.lastUser';
  let status = document.createElement('div');
  status.className = 'sync-status';
  status.setAttribute('role', 'status');
@@ -40,6 +42,7 @@
  save = function(){rawSave();schedule()};
  async function getRemote(){
   const {data:identity,error:authError}=await window.authClient.auth.getUser();
+  if(authError?.name==='AuthRetryableFetchError')throw new Error('network');
   if(authError||!identity.user)throw new Error('signin');
   const {data:row,error}=await window.authClient.from('gabarita_progress').select('version,data').eq('user_id',identity.user.id).maybeSingle();
   if(error)throw new Error('network');
@@ -114,15 +117,34 @@
    // O nome do histórico antigo não identifica a conta autenticada.
    accountDisplayName=accountDisplayName||String(remote.user.email||'').split('@')[0]||'Estudante';
    base=clone(remote.data);version=remote.version;
-   persistBase();persistLocal();render();ready=true;
+   persistBase();persistLocal();render();ready=true;offline=false;
+   localStorage.setItem(lastUserKey,JSON.stringify({id:remote.user.id,name:accountDisplayName}));
    if(!same(db,base))schedule();else label('Progresso salvo na conta');
   }catch(error){
    if(error.message==='conflict')showConflict();
    else if(error.message==='signin'){label('Entre na sua conta para continuar.');telaLogin(overlay,()=>{overlay.remove();initialize()});return}
+   else if(startOffline()){overlay.remove()}
    else {label('Não foi possível conectar à conta.');overlay.innerHTML='<div class="signin-card"><h2>Não foi possível conectar</h2><p>Confira sua conexão para carregar o progresso da sua conta com segurança.</p><a class="primary" href="/" target="_top">Tentar novamente</a></div>'}
   }finally{connecting=false;if(ready || stopped)overlay.remove()}
  }
- window.addEventListener('online',()=>{if(ready)schedule()});
+ // Sem conexão: abre o progresso salvo neste aparelho, desde que a mesma conta ainda esteja conectada nele.
+ // Nada é enviado à conta até a conexão voltar; aí initialize() mescla as mudanças como em qualquer acesso.
+ function startOffline(){
+  try{
+   const last=JSON.parse(localStorage.getItem(lastUserKey)||'null');
+   const hasSession=Object.keys(localStorage).some(k=>/^sb-.+-auth-token$/.test(k));
+   const userKey=last?.id?'orbita.studies.user.'+encodeURIComponent(last.id):null;
+   const stored=userKey&&localStorage.getItem(userKey);
+   if(!hasSession||!stored)return false;
+   key=userKey;snapshotKey='orbita.sync.base.user.'+encodeURIComponent(last.id);
+   accountDisplayName=String(last.name||'').trim()||'Estudante';
+   db=JSON.parse(stored);render();offline=true;
+   label('Sem internet. Seu progresso fica salvo neste aparelho e vai para a conta quando a conexão voltar.');
+   return true;
+  }catch{return false}
+ }
+ window.addEventListener('online',()=>{if(ready)schedule();else if(offline)initialize()});
+ window.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&offline&&!ready&&navigator.onLine)initialize()});
  window.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&ready&&!stopped){
   getRemote().then(remote=>{if(remote.version!==version&&!sending){db=merge(base,clone(db),remote.data);base=clone(remote.data);version=remote.version;persistBase();persistLocal();render();if(!same(db,base))schedule()}}).catch(()=>{});
  }});
