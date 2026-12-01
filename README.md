@@ -7,6 +7,8 @@ Site: https://gabarita-vercel.vercel.app/
 ## Arquivos
 
 - `public/`: aplicação web e recursos visuais.
+- `public/manifest.webmanifest`, `public/sw.js` e `public/pwa.js`: permitem instalar o site como app e estudar sem internet. Ao alterar a lista de arquivos do site, atualize `SHELL` em `sw.js` e troque o nome do cache (`gabarita-v1` → `gabarita-v2`).
+- `public/icons/`: ícones do app em vários tamanhos. `orbita-icon.png` e `boas-vindas.png` continuam no projeto porque o e-mail de confirmação usa esses endereços.
 - `tests/`, `auth.test.cjs` e `sync.test.cjs`: testes automatizados.
 - `email-confirmacao.html`: modelo do e-mail de confirmação configurado no Supabase.
 - `vercel.json`: configuração de publicação.
