@@ -66,3 +66,14 @@ header{position:static;height:72px}
 .lembrete-linha label{font-size:14px;font-weight:600;color:#626273}
 .lembrete-linha select{margin-left:6px;border:1px solid #dfdbe7;border-radius:8px;background:#fff;padding:6px 8px;font:inherit;color:inherit}
 .lembrete-linha button{padding:8px 16px;font-size:14px}
+.semana .boxhead small{margin-top:2px;font-size:13px}
+.semana-numeros{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 14px}
+.semana-numeros div{background:#f6f4fa;border-radius:12px;padding:12px 10px;text-align:center}
+.semana-numeros b{display:block;font-size:22px;color:#6741af;line-height:1.2}
+.semana-numeros small{font-size:12px;color:#706e80}
+.semana p{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:14px;color:#4b4760}
+.semana p svg{color:#7148bd;flex:none}
+.semana p .textbtn{margin-left:auto}
+.semana-comparacao{margin-top:12px;color:#318769;font-weight:600}
+.semana-vazia{color:#706e80}
+@media(max-width:650px){.semana-numeros{grid-template-columns:repeat(2,1fr)}}
