@@ -2,7 +2,7 @@
 // A estudante escolhe um horário; uma função agendada no Supabase envia a notificação
 // só nos dias em que ela ainda não estudou. Configuração do servidor: supabase/LEMBRETE.md.
 // O cartão fica escondido enquanto a chave pública abaixo estiver vazia.
-const LEMBRETE_VAPID_PUBLICA = '';
+const LEMBRETE_VAPID_PUBLICA = 'BGkhthhnxryc0wtEqIAifvcrTI_DUmKmT5CBHYC7QE_eADrrFpcY92OFpxGJjBDDq7aV22Ig5GQhCZwHBYsxi1o';
 const lembreteChave = 'orbita.lembrete';
 let lembreteMensagem = '', lembreteOcupado = false;
 
@@ -15,7 +15,7 @@ function pushDisponivel() {
  return typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof PushManager !== 'undefined' && typeof Notification !== 'undefined';
 }
 function iphoneSemInstalar() {
- return /iPhone|iPad|iPod/.test(navigator.userAgent) && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches;
+ return /iPhone|iPad|iPod/.test(navigator.userAgent || '') && !navigator.standalone && !(typeof matchMedia === 'function' && matchMedia('(display-mode: standalone)').matches);
 }
 function chaveParaBytes(base64) {
  const b = atob((base64 + '='.repeat((4 - base64.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/'));
@@ -31,7 +31,7 @@ function horariosDoLembrete(escolhido) {
 }
 
 function caixaLembrete() {
- if (!LEMBRETE_VAPID_PUBLICA) return '';
+ if (!LEMBRETE_VAPID_PUBLICA || typeof navigator === 'undefined') return '';
  const l = lerLembrete();
  let corpo;
  if (iphoneSemInstalar()) corpo = '<small>No iPhone, adicione o Gabarita à Tela de Início (botão Compartilhar → Adicionar à Tela de Início) e abra por lá para ativar o lembrete.</small>';

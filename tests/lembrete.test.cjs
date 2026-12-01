@@ -38,10 +38,13 @@ test('mensagem cita a sequência até ontem', async () => {
  assert.match(mensagem(0).body, /missão de hoje/);
 });
 
-test('cartão do lembrete fica escondido enquanto a chave pública não estiver configurada', () => {
+test('cartão do lembrete some sem chave pública e as chaves do app e da função são iguais', () => {
  const src = fs.readFileSync('public/lembrete.js', 'utf8');
  const c = vm.createContext({ document: { addEventListener() {} }, window: {} });
- vm.runInContext(src, c);
- if (/LEMBRETE_VAPID_PUBLICA = ''/.test(src)) assert.equal(vm.runInContext('caixaLembrete()', c), '');
+ vm.runInContext(src.replace(/LEMBRETE_VAPID_PUBLICA = '[^']*'/, "LEMBRETE_VAPID_PUBLICA = ''"), c);
+ assert.equal(vm.runInContext('caixaLembrete()', c), '');
+ const publica = src.match(/LEMBRETE_VAPID_PUBLICA = '([^']+)'/)[1];
+ assert.equal(publica.length, 87);
+ assert(fs.readFileSync('supabase/functions/lembrete-diario/index.ts', 'utf8').includes("'" + publica + "'"));
  assert.match(fs.readFileSync('public/app.js', 'utf8'), /caixaLembrete\(\)/);
 });

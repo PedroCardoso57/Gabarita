@@ -5,17 +5,20 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import webpush from 'npm:web-push@3.6.7';
 import { deveLembrar, mensagem, sequenciaAteOntem } from './regras.mjs';
 
-const SEGREDO = Deno.env.get('LEMBRETE_CRON_SECRET');
-webpush.setVapidDetails(
-  Deno.env.get('VAPID_SUBJECT') ?? 'https://gabarita-vercel.vercel.app',
-  Deno.env.get('VAPID_PUBLIC_KEY')!,
-  Deno.env.get('VAPID_PRIVATE_KEY')!
-);
+// Chave pública de notificação (a mesma de public/lembrete.js). A privada fica no segredo VAPID_PRIVATE_KEY.
+const VAPID_PUBLICA = 'BGkhthhnxryc0wtEqIAifvcrTI_DUmKmT5CBHYC7QE_eADrrFpcY92OFpxGJjBDDq7aV22Ig5GQhCZwHBYsxi1o';
 
 Deno.serve(async req => {
-  if (!SEGREDO || req.headers.get('x-cron-secret') !== SEGREDO) return new Response('não autorizado', { status: 401 });
-
   const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
+
+  // Só o agendamento conhece o segredo, guardado no cofre do banco.
+  const { data: autorizado } = await db.rpc('lembrete_segredo_confere', { segredo: req.headers.get('x-cron-secret') ?? '' });
+  if (autorizado !== true) return new Response('não autorizado', { status: 401 });
+
+  const privada = Deno.env.get('VAPID_PRIVATE_KEY');
+  if (!privada) return new Response('falta o segredo VAPID_PRIVATE_KEY', { status: 500 });
+  webpush.setVapidDetails('https://gabarita-vercel.vercel.app', VAPID_PUBLICA, privada);
+
   const { data: inscricoes, error } = await db.from('gabarita_lembretes').select('*').eq('ativo', true);
   if (error) return new Response(error.message, { status: 500 });
 
