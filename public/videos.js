@@ -52,9 +52,9 @@ function linkDeVideo(question, fallbackId) {
  if (!video) return '';
  const [titulo, url] = video, yt = idDoYoutube(url);
  const externo = '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">';
- if (!yt) return '<aside class="video-ajuda"><span>Ficou com dúvida?</span>' + externo + 'Assistir à videoaula: ' + esc(titulo) + '</a><small>Abre em outra aba.</small></aside>';
+ if (!yt) return '<aside class="video-ajuda"><span>Ficou com dúvida?</span>' + externo + 'Assistir videoaula: ' + esc(titulo) + '</a><small>Abre em outra aba.</small></aside>';
  return '<aside class="video-ajuda"><span>Ficou com dúvida?</span>' +
-  '<button type="button" class="video-play" data-video-embed="' + yt + '" data-video-title="' + esc(titulo) + '" aria-expanded="false">Assistir à videoaula: ' + esc(titulo) + '</button>' +
+  '<button type="button" class="video-play" data-video-embed="' + yt + '" data-video-title="' + esc(titulo) + '" aria-expanded="false">Assistir videoaula: ' + esc(titulo) + '</button>' +
   '<small>' + externo + 'Abrir no YouTube</a></small><div class="video-player" hidden></div></aside>';
 }
 
