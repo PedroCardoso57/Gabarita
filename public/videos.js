@@ -41,8 +41,39 @@ function videoDaQuestao(question, fallbackId) {
  return videoaulasEspecificas[id + '/' + question.skill] || videoaulas[id] || null;
 }
 
+// Vídeos do YouTube abrem dentro do Gabarita (sem sair da questão); os demais abrem em outra aba.
+function idDoYoutube(url) {
+ const m = String(url).match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/);
+ return m ? m[1] : null;
+}
+
 function linkDeVideo(question, fallbackId) {
  const video = videoDaQuestao(question, fallbackId);
  if (!video) return '';
- return '<aside class="video-ajuda"><span>Ficou com dúvida?</span><a href="' + esc(video[1]) + '" target="_blank" rel="noopener noreferrer">Assistir à videoaula: ' + esc(video[0]) + '</a><small>Abre em outra aba.</small></aside>';
+ const [titulo, url] = video, yt = idDoYoutube(url);
+ const externo = '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">';
+ if (!yt) return '<aside class="video-ajuda"><span>Ficou com dúvida?</span>' + externo + 'Assistir videoaula: ' + esc(titulo) + '</a><small>Abre em outra aba.</small></aside>';
+ return '<aside class="video-ajuda"><span>Ficou com dúvida?</span>' +
+  '<button type="button" class="video-play" data-video-embed="' + yt + '" data-video-title="' + esc(titulo) + '" aria-expanded="false">Assistir videoaula: ' + esc(titulo) + '</button>' +
+  '<small>' + externo + 'Abrir no YouTube</a></small><div class="video-player" hidden></div></aside>';
 }
+
+document.addEventListener('click', e => {
+ const botao = e.target.closest?.('[data-video-embed]');
+ if (!botao) return;
+ const player = botao.closest('.video-ajuda').querySelector('.video-player');
+ if (botao.getAttribute('aria-expanded') === 'true') {
+  player.hidden = true; player.innerHTML = '';
+  botao.setAttribute('aria-expanded', 'false');
+  return;
+ }
+ player.hidden = false;
+ if (!navigator.onLine) {
+  player.innerHTML = '<p>Sem internet agora. O vídeo vai funcionar quando a conexão voltar.</p>';
+  return;
+ }
+ player.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(botao.dataset.videoEmbed) +
+  '?rel=0&autoplay=1" title="Videoaula: ' + esc(botao.dataset.videoTitle) +
+  '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+ botao.setAttribute('aria-expanded', 'true');
+});

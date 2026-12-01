@@ -23,7 +23,7 @@ function telaLogin(overlay,onSuccess){
  }
  login();
 }
-window.sairGabarita=async()=>{try{localStorage.removeItem('orbita.sync.lastUser')}catch{}await window.authClient.auth.signOut();location.assign('/')};
+window.sairGabarita=async()=>{try{localStorage.removeItem('orbita.sync.lastUser')}catch{}try{await window.desligarLembrete?.()}catch{}await window.authClient.auth.signOut();location.assign('/')};
 window.authClient.auth.onAuthStateChange((event)=>{
  if(event!=='PASSWORD_RECOVERY')return;
  setTimeout(()=>{const overlay=document.createElement('div');overlay.className='sync-overlay';overlay.innerHTML='<div class="signin-card"><h2>Crie uma nova senha</h2><form id="recovery-form"><label>Nova senha<input id="new-password" type="password" minlength="6" autocomplete="new-password" required></label><p role="status" id="recovery-message"></p><button type="submit" class="primary">Salvar senha</button></form></div>';document.body.append(overlay);overlay.querySelector('#recovery-form').onsubmit=async e=>{e.preventDefault();const input=overlay.querySelector('#new-password');if(!input.reportValidity())return;const message=overlay.querySelector('#recovery-message');message.textContent='Salvando…';try{const {error}=await window.authClient.auth.updateUser({password:input.value});if(error){message.textContent='Não foi possível alterar a senha. Tente novamente.';return}location.assign('/')}catch{message.textContent='Não foi possível conectar. Tente novamente.'}}},0);

@@ -56,3 +56,24 @@ header{position:static;height:72px}
 .signin-card .confirmation-icon{display:inline-grid;place-items:center;background:#eee8fb;color:#7050c1;border-radius:50%;width:64px;height:64px;font-size:30px;margin-bottom:16px}.signin-card strong{overflow-wrap:anywhere}.signin-card form .textbtn{margin:14px auto 0}.signin-card{max-height:calc(100vh - 40px);overflow-y:auto}
 
 .signin-card .confirmation-planet{display:block;width:100%;max-height:180px;object-fit:cover;border-radius:14px;margin:0 auto 20px}
+.video-play{color:#5932aa;font-weight:650;text-decoration:underline;text-underline-offset:3px;padding:0;text-align:left;font-size:14px}
+.video-play:before{content:'▶';display:inline-block;margin-right:6px;text-decoration:none;font-size:11px}
+.video-play[aria-expanded=true]:before{content:'✕'}
+.video-player{flex-basis:100%;margin-top:8px}
+.video-player iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000}
+.video-player p{margin:0;color:#6e657c;font-size:13px}
+.lembrete-linha{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px}
+.lembrete-linha label{font-size:14px;font-weight:600;color:#626273}
+.lembrete-linha select{margin-left:6px;border:1px solid #dfdbe7;border-radius:8px;background:#fff;padding:6px 8px;font:inherit;color:inherit}
+.lembrete-linha button{padding:8px 16px;font-size:14px}
+.semana .boxhead small{margin-top:2px;font-size:13px}
+.semana-numeros{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 14px}
+.semana-numeros div{background:#f6f4fa;border-radius:12px;padding:12px 10px;text-align:center}
+.semana-numeros b{display:block;font-size:22px;color:#6741af;line-height:1.2}
+.semana-numeros small{font-size:12px;color:#706e80}
+.semana p{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:14px;color:#4b4760}
+.semana p svg{color:#7148bd;flex:none}
+.semana p .textbtn{margin-left:auto}
+.semana-comparacao{margin-top:12px;color:#318769;font-weight:600}
+.semana-vazia{color:#706e80}
+@media(max-width:650px){.semana-numeros{grid-template-columns:repeat(2,1fr)}}
