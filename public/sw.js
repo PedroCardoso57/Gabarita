@@ -1,9 +1,9 @@
 // Service worker do Gabarita: guarda os arquivos do site para que ele abra sem internet.
 // Estratégia "rede primeiro": com internet, sempre busca a versão mais nova e atualiza a cópia;
 // sem internet, usa a última cópia salva. Requisições a outros domínios (Supabase) não passam por aqui.
-const CACHE = 'gabarita-v1';
+const CACHE = 'gabarita-v2';
 const SHELL = [
-  '/', '/style.css', '/manifest.webmanifest',
+  '/', '/style.css', '/dark.css', '/manifest.webmanifest',
   '/content.js', '/art.js', '/exercises.js', '/fisica.js', '/escrita.js', '/quimica-escrita.js',
   '/casos.js', '/plano.js', '/videos.js', '/simulados.js', '/caminho.js', '/flashcards.js',
   '/app.js', '/supabase-sdk.js', '/auth.js', '/sync.js', '/pwa.js',

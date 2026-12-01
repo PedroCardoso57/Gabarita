@@ -1,0 +1,109 @@
+/* Arquivo gerado por tools/modo-escuro.cjs a partir de style.css. Não edite à mão: rode o script. */
+@media (prefers-color-scheme: dark){
+body{background:#1e1e2c;color:#d7d7e3}
+small{color:#c1c1cb}
+.sidebar{background:#1d1b22;border-right:1px solid #353440}
+.logo{color:#d6cee7}
+.logodot{color:#a080df}
+.navlabel{color:#b6b6c0}
+.nav{color:#c3c3cc}
+.nav:hover,.unit:hover,.trackcard:hover{background-color:#231e31}
+.nav.active{background:#271f3f;color:#b5a2e0}
+.sidebottom{border-top:1px solid #35333c}
+.sideicon{background:#2f283d;color:#beb1d2}
+header{border-bottom:1px solid #363641;background:#1d1b22}
+.crumb{color:#bbbac2}
+.crumb b{color:#cfcfd9}
+.fire{background:#432e1d;color:#ebc5ae}
+.points{background:#2b213f;color:#bba8df}
+.eyebrow{color:#beb4ce}
+.heading p{color:#c3c3cc}
+.textbtn{color:#b7a2dd}
+.trackcard{border:1px solid #393744;background:#1d1b22}
+.lavender{background:linear-gradient(130deg,#2a204b,#342a55)}
+.peach{background:linear-gradient(130deg,#533926,#654434)}
+.covericon{background:#1d1b22e8;color:#b3a0d8}
+.peach .covericon{color:#dcb9a7}
+.tracktitle svg{color:#b9b3c0}
+.bar{background:#2f2e37}
+.progressline{color:#c0bfc8}
+.progressline b{color:#c4c2cd}
+.box,.reviewbox,.empty,.question,.statgrid>div{background:#1d1b22;border:1px solid #3a3844}
+.warm{color:#e8bfa1;background:#47331e}
+.mint{color:#b6e4d4;background:#2c4536}
+.lilac{color:#b8a8d8;background:#2c2244}
+.streaknum span{color:#c1bfc7}
+.weekday{color:#c1bfc6}
+.weekday i{background:#2e2c34}
+.weekday .current{background:#4b3c2a}
+.weekday .hit{color:#edcfba}
+.boxfoot{border-top:1px solid #2f2e37;color:#bfbdc6}
+.goalrow span{color:#b6e4d2}
+.reviewbox{background:linear-gradient(125deg,#282037,#272439);border-color:#3a3149}
+.reviewbox p{color:#c6c3cd}
+.settings select,.tabs{border:1px solid #443f4c;background:#1d1b22}
+.sel,.chosen{background:#2c2142!important;color:#bba9de}
+.unit{background:#1d1b22;border:1px solid #3d3945}
+.lessonmeta{color:#c1b8ce}
+.option{background:#242028;border:1px solid #403e4a}
+.option i{background:#322e3a}
+.option.correct{background:#2c4535}
+.hint,.feedback{background:#48391f}
+.feedback.yes{background:#2b4031}
+.numlabel input{border:1px solid #555061}
+.statgrid b{color:#b8a4dc}
+@media(max-width:650px){.sidebar{border-bottom:1px solid #3a3844}
+}
+.chart,.assembly output{background:#261e36;color:#cabddf}
+.datafig td,.datafig th{border:1px solid #433953}
+.datafig th{background:#2a2235}
+.assembly button{background:#282037;color:#c4b6df;border:1px solid #4c405c}
+.examcalendar .sectionhead>b{color:#bfb1d5}
+.datecell{background:#272230}
+.datecell.selected{color:#c5b2e4;background:#281c42}
+.examcards p,.examerrors p{color:#c7c4ce}
+.numlabel textarea{border:1px solid #555061;background:#1d1b22;color:#d7d3e2}
+.numlabel textarea[readonly]{background:#231b2e}
+.rubric{background:#292039}
+.result blockquote{background:#272031}
+.sync-status{background:#1d1b22;border:1px solid #403b4e;color:#ccc4d8}
+.sync-overlay{background:#201c2ced;color:#c7bdde}
+.menu-toggle,.menu-close{color:#cabddf}
+.menu-toggle{background:#2b2239}
+.menu-toggle:hover,.menu-close:hover{background:#352947}
+.head-brand{color:#d6cee7}
+.sidebar{background:#1d1b22}
+.video-ajuda{background:#262036}
+.video-ajuda span{color:#cec4de}
+.video-ajuda a{color:#bca8e5}
+.video-ajuda small{color:#c5c0cc}
+@media(max-width:650px){header{border-bottom:1px solid #3a3844}
+}
+.sim-card p{color:#c7c4ce}
+.sim-card small{color:#c7c4ce}
+.sim-review article{border-top:1px solid #35323a}
+.flash-box{background:#1d1b22;border:1px solid #363140}
+.flash-box p{color:#c1becb}
+.flash-box small{color:#bfbcc7}
+.flash-choice{border:1px solid #3e3851;background:#1c1633;color:#c1b9df}
+.flash-choice:hover{background:#231b3f}
+.flash-kicker{color:#aca0d6}
+.flash-progress{color:#c1becb}
+.flash-answer{background:#1f1737}
+.flash-answer strong{color:#bfb4e3}
+.flash-prompt{color:#d4cee3!important}
+.flash-face{border:1px solid #322848;background:linear-gradient(145deg,#1e1530,#251a3c)}
+.flash-back{background:linear-gradient(145deg,#1d1b22,#1f1736)}
+.sidebottom a{color:#b7a2dd}
+.signin-card{background:#1d1b22;border:1px solid #3a3844}
+.signin-card p{color:#c3c3cc}
+.profile-change{color:#b7a2dd}
+.signin-card form label{color:#cdcad8}
+.signin-card input{border:1px solid #555062;background:#1d1b22}
+.signin-card .confirmation-icon{background:#2b213f;color:#b09edd}
+.video-play{color:#bca8e5}
+.video-player p{color:#c5c0cc}
+:root{color-scheme:dark}
+body{background:#13111c}
+img.confirmation-planet{opacity:.95}
+}
