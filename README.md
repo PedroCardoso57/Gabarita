@@ -8,7 +8,7 @@ Site: https://gabarita-vercel.vercel.app/
 
 - `public/`: aplicação web e recursos visuais.
 - `public/manifest.webmanifest`, `public/sw.js` e `public/pwa.js`: permitem instalar o site como app e estudar sem internet. Ao alterar a lista de arquivos do site, atualize `SHELL` em `sw.js` e troque o nome do cache (`gabarita-v1` → `gabarita-v2`).
-- `public/dark.css`: modo escuro (segue a configuração do aparelho). É gerado a partir de `style.css`: depois de mudar cores no `style.css`, rode `node tools/modo-escuro.cjs`. Um teste avisa se ele ficar desatualizado.
+- `public/dark.css` e `public/tema.js`: modo escuro. O botão de tema no topo alterna entre Automático (segue o aparelho), Claro e Escuro, e a escolha fica salva no aparelho. É gerado a partir de `style.css`: depois de mudar cores no `style.css`, rode `node tools/modo-escuro.cjs`. Um teste avisa se ele ficar desatualizado.
 - `public/icons/`: ícones do app em vários tamanhos. `orbita-icon.png` e `boas-vindas.png` continuam no projeto porque o e-mail de confirmação usa esses endereços.
 - `tests/`, `auth.test.cjs` e `sync.test.cjs`: testes automatizados.
 - `email-confirmacao.html`: modelo do e-mail de confirmação configurado no Supabase.

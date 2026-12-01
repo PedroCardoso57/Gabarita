@@ -77,3 +77,24 @@ header{position:static;height:72px}
 .semana-comparacao{margin-top:12px;color:#318769;font-weight:600}
 .semana-vazia{color:#706e80}
 @media(max-width:650px){.semana-numeros{grid-template-columns:repeat(2,1fr)}}
+.tema-btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:20px;background:#f2edfa;color:#503977;font-size:13px;font-weight:650}
+.tema-btn:hover{background:#e9e0f7}
+@media(max-width:650px){.tema-btn{width:36px;padding:0;justify-content:center}.tema-btn span{display:none}}
+.instalar-btn{position:fixed;right:16px;bottom:16px;z-index:15;display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:24px;background:#7050c1;color:#fff;font-size:14px;font-weight:700;box-shadow:0 6px 18px #3b276e40}
+.instalar-btn:hover{background:#6243b0}
+.com-instalar .sync-status{bottom:72px}
+.instalar-fundo{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px;background:#17122f99}
+.instalar-card{position:relative;width:100%;max-width:460px;max-height:calc(100dvh - 32px);overflow-y:auto;background:#fff;border-radius:20px;padding:26px 24px;box-shadow:0 12px 35px #3326622e}
+.instalar-card h2{font-size:21px;margin:0 30px 8px 0;color:#312449}
+.instalar-card>p{color:#626273;font-size:14px;line-height:1.5;margin:0 0 16px}
+.instalar-fechar{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;font-size:24px;line-height:1;color:#625d70}
+.instalar-fechar:hover{background:#f2edfa}
+.instalar-agora{width:100%;padding:12px;border-radius:12px;font-weight:700}
+.instalar-ou{text-align:center;margin:10px 0!important}
+.instalar-abas{display:flex;gap:4px;padding:4px;border-radius:12px;background:#f2edfa;margin-bottom:14px}
+.instalar-abas button{flex:1;padding:8px 6px;border-radius:9px;font-size:13px;font-weight:650;color:#625d70}
+.instalar-abas button[aria-selected=true]{background:#fff;color:#6740bd;box-shadow:0 1px 4px #3326621a}
+.instalar-passos{margin:0 0 12px;padding-left:22px;color:#302b40;font-size:15px;line-height:1.5}
+.instalar-passos li{margin-bottom:8px}
+.instalar-card small{color:#706e80}
+.instalar-ocultar{display:block;margin:16px auto 0;font-size:13px;color:#7148bd;text-decoration:underline;text-underline-offset:3px}
