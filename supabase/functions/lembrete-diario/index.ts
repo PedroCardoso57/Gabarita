@@ -15,7 +15,8 @@ Deno.serve(async req => {
   const { data: autorizado } = await db.rpc('lembrete_segredo_confere', { segredo: req.headers.get('x-cron-secret') ?? '' });
   if (autorizado !== true) return new Response('não autorizado', { status: 401 });
 
-  const privada = Deno.env.get('VAPID_PRIVATE_KEY');
+  // Tolera espaços, quebras de linha e aspas coladas junto com a chave no painel.
+  const privada = Deno.env.get('VAPID_PRIVATE_KEY')?.trim().replace(/^["']+|["']+$/g, '').trim();
   if (!privada) return new Response('falta o segredo VAPID_PRIVATE_KEY', { status: 500 });
   webpush.setVapidDetails('https://gabarita-vercel.vercel.app', VAPID_PUBLICA, privada);
 

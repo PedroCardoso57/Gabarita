@@ -11,6 +11,7 @@ isso não gera notificações extras.
 | Tabela `gabarita_lembretes` (uma linha por aparelho, RLS por usuária) | `migrations/20261201000000_lembretes.sql` |
 | Segredo do agendamento (gerado no próprio banco, no Vault) e função `lembrete_segredo_confere` | `migrations/20261201000100_lembrete_agendamento.sql` |
 | Agendamento `gabarita-lembrete-diario` (pg_cron, a cada 15 min) | mesma migração |
+| Permissões da tabela (o projeto não concede permissões automáticas) | `migrations/20261201000200_lembrete_permissoes.sql` |
 | Função `lembrete-diario` (publicada com "Verify JWT" desligado; ela confere o segredo sozinha) | `functions/lembrete-diario/` |
 | Chave pública de notificação (VAPID) | `public/lembrete.js` e `functions/lembrete-diario/index.ts` |
 | Chave privada de notificação | segredo `VAPID_PRIVATE_KEY` em **Edge Functions → Secrets** |
