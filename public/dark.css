@@ -115,6 +115,17 @@
 :where(:root:not([data-tema=claro])) .semana-vazia{color:#c0bfc8}
 :where(:root:not([data-tema=claro])) .tema-btn{background:#2b2239;color:#cabddf}
 :where(:root:not([data-tema=claro])) .tema-btn:hover{background:#352947}
+:where(:root:not([data-tema=claro])) .instalar-card{background:#1d1b22}
+:where(:root:not([data-tema=claro])) .instalar-card h2{color:#d6cee7}
+:where(:root:not([data-tema=claro])) .instalar-card>p{color:#c3c3cc}
+:where(:root:not([data-tema=claro])) .instalar-fechar{color:#c7c4ce}
+:where(:root:not([data-tema=claro])) .instalar-fechar:hover{background:#2b2239}
+:where(:root:not([data-tema=claro])) .instalar-abas{background:#2b2239}
+:where(:root:not([data-tema=claro])) .instalar-abas button{color:#c7c4ce}
+:where(:root:not([data-tema=claro])) .instalar-abas button[aria-selected=true]{background:#1d1b22;color:#b5a2e0}
+:where(:root:not([data-tema=claro])) .instalar-passos{color:#d7d3e2}
+:where(:root:not([data-tema=claro])) .instalar-card small{color:#c0bfc8}
+:where(:root:not([data-tema=claro])) .instalar-ocultar{color:#b7a2dd}
 :root:where(:not([data-tema=claro])){color-scheme:dark}
 :where(:root:not([data-tema=claro])) body{background:#13111c}
 :where(:root:not([data-tema=claro])) img.confirmation-planet{opacity:.95}
@@ -234,6 +245,17 @@
 :where(:root[data-tema=escuro]) .semana-vazia{color:#c0bfc8}
 :where(:root[data-tema=escuro]) .tema-btn{background:#2b2239;color:#cabddf}
 :where(:root[data-tema=escuro]) .tema-btn:hover{background:#352947}
+:where(:root[data-tema=escuro]) .instalar-card{background:#1d1b22}
+:where(:root[data-tema=escuro]) .instalar-card h2{color:#d6cee7}
+:where(:root[data-tema=escuro]) .instalar-card>p{color:#c3c3cc}
+:where(:root[data-tema=escuro]) .instalar-fechar{color:#c7c4ce}
+:where(:root[data-tema=escuro]) .instalar-fechar:hover{background:#2b2239}
+:where(:root[data-tema=escuro]) .instalar-abas{background:#2b2239}
+:where(:root[data-tema=escuro]) .instalar-abas button{color:#c7c4ce}
+:where(:root[data-tema=escuro]) .instalar-abas button[aria-selected=true]{background:#1d1b22;color:#b5a2e0}
+:where(:root[data-tema=escuro]) .instalar-passos{color:#d7d3e2}
+:where(:root[data-tema=escuro]) .instalar-card small{color:#c0bfc8}
+:where(:root[data-tema=escuro]) .instalar-ocultar{color:#b7a2dd}
 :root:where([data-tema=escuro]){color-scheme:dark}
 :where(:root[data-tema=escuro]) body{background:#13111c}
 :where(:root[data-tema=escuro]) img.confirmation-planet{opacity:.95}
