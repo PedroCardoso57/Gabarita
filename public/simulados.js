@@ -38,6 +38,7 @@ const simulados = {
  }
 };
 
+for(const [key,title,n,offset] of [['portdiag','Diagnóstico de Português',15,0],['portfull','Simulado completo de Português',30,1],['portrev','Revisão de Português',15,3]]){const pool=Array.from({length:5},(_,j)=>portugues.map(u=>u.items[((j+offset)%5)*2])).flat();simulados[key]={titulo:title,resumo:'Livros 04 e 05 · prova final',questoes:pool.slice(0,n).map(q=>[portugues.find(u=>u.items.includes(q)).id,q.skill,q.ask,q.right,q.why])};}
 function itensDoSimulado(subject) {
  return simulados[subject].questoes.map(([id,skill,ask,...data])=>{
   if (typeof data[0] === 'number') {
@@ -54,7 +55,7 @@ function painelSimulados() {
    const id='simulado/'+key;
    const emAndamento=db.session?.k===id||db.examDrafts?.[id];
    const count=db.logs.filter(log=>log.exam?.simulado&&log.exam.subject===key).length;
-   return '<section class="box sim-card"><span class="tile '+(key==='fisica'?'lilac':'warm')+'">'+ic(key==='fisica'?'atom':'flask')+'</span><h2>'+exam.titulo+'</h2><p>'+exam.resumo+'</p><small>12 questões · sem limite de tempo · correção a cada resposta</small><small>'+count+' '+(count===1?'tentativa concluída':'tentativas concluídas')+'</small><button class="primary" data-simulado="'+key+'">'+(emAndamento?'Continuar simulado':'Começar simulado')+'</button></section>';
+   return '<section class="box sim-card"><span class="tile '+(key==='fisica'?'lilac':'warm')+'">'+ic(key==='fisica'?'atom':'flask')+'</span><h2>'+exam.titulo+'</h2><p>'+exam.resumo+'</p><small>'+exam.questoes.length+' questões · sem limite de tempo · correção a cada resposta</small><small>'+count+' '+(count===1?'tentativa concluída':'tentativas concluídas')+'</small><button class="primary" data-simulado="'+key+'">'+(emAndamento?'Continuar simulado':'Começar simulado')+'</button></section>';
   }).join('')+'</div>';
 }
 
